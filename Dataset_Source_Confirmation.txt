@@ -1,0 +1,25 @@
+Dataset Source Confirmation
+
+Project: Startup Profit Analysis
+
+Dataset Source: MySQL Database
+
+Database Name: project_profit_analysis
+
+Table Name: startup
+
+Dataset Export: CSV file
+
+CSV Filename: startup_data.csv
+
+Total Records: 50
+
+Features:
+
+- R&D Spend
+- Administration
+- Marketing Spend
+- State
+- Profit
+
+The dataset was retrieved from the MySQL database using MySQL Workbench and exported to CSV format for analysis using Python and Power BI.

@@ -1,0 +1,29 @@
+PROFIT ANALYSIS PROJECT
+
+1. Project Objective
+
+To analyse how R&D Spend, Administration Spend, and Marketing Spend affect startup profit using Multiple Linear Regression.
+
+2. Dataset
+
+- Total records: 50 startups
+- Features: R&D Spend, Administration, Marketing Spend
+- Target variable: Profit
+- Dataset source: MySQL Database
+
+3. Regression Results
+
+- R² Score: 0.9507
+- Intercept: 50122.19
+- R&D coefficient: 0.8057
+- Administration coefficient: -0.0268
+- Marketing coefficient: 0.0272
+
+4. Profit Predictions
+
+- Prediction 1: 70037.90
+- Prediction 2: 70554.57
+
+5. Conclusion
+
+The regression model explains approximately 95.07% of the variation in profit in the dataset used for fitting. R&D spending has a positive estimated relationship with profit, while Administration has a small negative estimated relationship. Marketing has a positive estimated relationship.

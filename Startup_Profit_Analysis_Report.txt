@@ -1,0 +1,143 @@
+PRDA - 01 PROFIT ANALYSIS
+ANALYSIS REPORT
+
+Prepared by: Suriya Prakash B
+Date: 30 November 2026
+
+
+1. DATASET SOURCE CONFIRMATION
+------------------------------
+Source: Database (not CSV)
+Database: project_profit_analysis
+Table: startup
+Records: 50 startups (New York, California, Florida)
+
+
+2. PROBLEM UNDERSTANDING
+------------------------
+The company wants to know how the money it spends on Research and
+Development (R&D), Administration and Marketing affects profit. The task is
+to (1) fetch the data from the database, (2) run a regression analysis to
+measure the effect of each spending type on Profit and predict Profit for new
+input rows, and (3) visualize the data in Power BI and give suggestions to the
+company.
+
+
+3. DATASET DESCRIPTION
+----------------------
+Features:
+  - R&D Spend       : amount spent on research and development
+  - Administration  : amount spent on the admin panel
+  - Marketing Spend : amount spent on marketing strategies
+  - State           : New York, California or Florida
+  - Profit          : profit made by the startup (target variable)
+
+Dashboard totals: total profit 5,600,631.96 (5.60M) across 50 startups, an
+average of about 112,013 profit per startup.
+
+
+4. METHODOLOGY
+--------------
+1. Pulled the startup table from the database.
+2. Explored each spend against Profit with scatter plots.
+3. Fitted a multiple linear regression model with Profit as the target and
+   R&D, Administration and Marketing spend as inputs.
+4. Tested the model on a held-out set of 10 startups (Actual vs Predicted
+   Profit plot).
+5. Predicted Profit for the two input rows given in the task.
+6. Built a Power BI dashboard and derived insights.
+
+
+5. EXPLORATORY ANALYSIS
+-----------------------
+R&D Spend vs Profit
+  The points form a tight, near-linear upward trend. Profit rises from the
+  lowest values at near-zero R&D to about 190k at the highest R&D spend
+  (about 165k). R&D is the strongest single driver of profit.
+
+Marketing Spend vs Profit
+  The trend is positive but the points are widely scattered. For example, one
+  startup with almost no marketing spend earned about 122k, while another with
+  about 300k of marketing spend earned under 50k. Marketing alone is a less
+  reliable predictor than R&D.
+
+Administration Spend vs Profit
+  The points show no visible upward or downward trend. Startups with both low
+  and high administration spend appear at low and high profit levels. There is
+  no clear link between administration spend and profit.
+
+
+6. REGRESSION RESULTS
+---------------------
+Model evaluation (Actual vs Predicted Profit, 10 test startups):
+  Most points lie close to the diagonal, so predicted profit agrees well with
+  actual profit. The two lowest-profit startups are the least accurate: one
+  (actual about 36k) is over-predicted at about 51k, and one (actual about
+  65k) is under-predicted at about 47k. Low-profit startups are rare in the
+  data, which is a likely reason for the weaker accuracy there.
+
+Model statistics (copy from the regression output in your notebook):
+  R-squared      : [add]
+  Intercept      : [add]
+  R&D coefficient            : [add]
+  Administration coefficient : [add]
+  Marketing coefficient      : [add]
+
+Predictions for the given input features:
+  Startup 1: R&D 21892.92, Administration 81910.77, Marketing 164270.70
+             Predicted Profit = [add]
+  Startup 2: R&D 23940.93, Administration 96489.63, Marketing 137001.10
+             Predicted Profit = [add]
+
+
+7. POWER BI DASHBOARD
+---------------------
+The "Startup Profit Analysis" dashboard contains: Sum of Profit by R&D Spend
+(scatter), Administration vs Profit (scatter), Marketing Spend vs Profit
+(scatter), Sum of Profit by State (bar chart), a State slicer, and the KPIs
+Sum of Profit (5.60M) and Count of Profit (50).
+
+Profit totals by state are fairly even, with California slightly lower than
+New York and Florida.
+
+Dashboard note: the Administration and Marketing scatter plots currently show
+a single point each because the values are summed across all startups. Adding
+a startup identifier (or the State) to the Details field of those visuals
+would plot one point per startup, like the Python scatter plots.
+
+
+8. KEY INSIGHTS
+---------------
+1. R&D spend is the primary profit driver, with a tight near-linear link.
+2. Marketing spend helps, but results vary a lot at the same spend level.
+3. Administration spend shows no clear link to profit.
+4. Profit totals are similar across the three states, so location is not an
+   obvious differentiator.
+
+
+9. RECOMMENDATIONS
+------------------
+1. Prioritise the R&D budget: it has the largest and most consistent link to
+   profit.
+2. Spend on marketing selectively and track the return on each campaign.
+3. Keep administration spend under control, since extra spend shows no profit
+   gain in this data.
+4. Use the regression model to forecast profit before approving budgets, and
+   retrain it as more startups are added.
+
+
+10. LIMITATIONS
+---------------
+- Only 50 records and a 10-record test set, so accuracy estimates are rough.
+- Regression shows association, not proof that spending causes profit.
+- The three spend types may be correlated with each other, which can blur the
+  individual effect of each one.
+- State was not used as a model input in the analysis shown here.
+
+
+11. CONCLUSION
+--------------
+The data shows that R&D spend is the clearest lever for profit, marketing
+adds value with more uncertainty, and administration spend shows no visible
+benefit. The regression model predicts profit well on unseen startups and can
+support budget decisions, with the recommendations above as next steps.
